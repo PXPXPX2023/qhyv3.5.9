@@ -2360,7 +2360,7 @@ installXray() {
     if [[ ! -f "/etc/v2ray-agent/xray/xray" ]]; then
 
         version=$(curl -s "https://api.github.com/repos/XTLS/Xray-core/releases?per_page=5" | jq -r ".[]|select (.prerelease==${prereleaseStatus})|.tag_name" | head -1)
-        echoContent green " ---> Xray-core版本:${version}"
+        echoContent green " ---> Xray-core版本:v26.2.6"
         if [[ "${release}" == "alpine" ]]; then
             wget -c -q -P /etc/v2ray-agent/xray/ "https://github.com/XTLS/Xray-core/releases/download/v26.2.6/${xrayCoreCPUVendor}.zip"
         else
